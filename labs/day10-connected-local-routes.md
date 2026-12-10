@@ -8,6 +8,10 @@ I build a triangle of three routers with a PC on each side, and check that every
 
 ## Topology
 
+![Day 10 topology: PC1–SW1–R1, R1/R2/R3 triangle, R2–SW2–PC2](images/day10-topology.png)
+
+*The diagram uses Jeremy's `G0/x` port names. On my IOL nodes in CML, the same ports are `E0/x`.*
+
 ```mermaid
 flowchart LR
     PC1["PC1<br/>192.168.1.10/24"] --- SW1 --- R1
