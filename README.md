@@ -1,6 +1,6 @@
 # 🛜 CCNA Home Lab
 
-A self-hosted network lab I built to practice for the **Cisco CCNA 200-301** exam on real Cisco IOS — and to later host my side project, [Lessonade](https://lessonade.org).
+A self-hosted network lab I built to practice for the **Cisco CCNA 200-301** exam on real Cisco IOS.
 
 Everything runs on a single mini PC under Proxmox, isolated from my shared apartment Wi-Fi and reachable remotely through Tailscale.
 
@@ -33,7 +33,6 @@ flowchart LR
     BERYL -->|Ethernet| PVE[Proxmox VE<br/>static IP]
     BERYL -->|Wi-Fi| LAPTOP[My laptop]
     PVE --> CML[VM 100: CML-Free<br/>static IP]
-    PVE -.planned.-> LESS[VM: Lessonade<br/>Ubuntu + Docker]
     CML --> LABS[IOL routers / IOL-L2 switches]
 ```
 
@@ -77,8 +76,13 @@ Setup guides: [Proxmox install](setup/proxmox-install.md) · [CML install](setup
 - [x] RAM upgrade to 24 GB
 - [x] CML-Free install + first lab
 - [ ] Finish Tailscale remote access
-- [ ] Lessonade VM (Ubuntu Server + Docker)
 - [ ] More CCNA labs: static routing, VLANs, OSPF, ACLs
+
+### Later: scaling up
+
+- [ ] Add a physical managed switch, so I can practice VLANs and trunking on real hardware
+- [ ] Add more mini PCs and join them into a Proxmox cluster
+- [ ] Add a backup power supply (UPS) so the lab survives short outages
 
 ---
 
