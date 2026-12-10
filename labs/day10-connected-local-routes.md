@@ -10,7 +10,7 @@ I build a triangle of three routers with a PC on each side, and check that every
 
 ![Day 10 topology: PC1–SW1–R1, R1/R2/R3 triangle, R2–SW2–PC2](images/day10-topology.png)
 
-*The diagram uses Jeremy's `G0/x` port names. On my IOL nodes in CML, the same ports are `E0/x`.*
+*My own design: I took Jeremy's 4-router square topology as a reference and cut it down to a 3-router triangle to fit CML-Free's 5-node limit. The diagram labels ports `G0/x`; on my IOL nodes in CML, the same ports are `E0/x`.*
 
 ```mermaid
 flowchart LR
