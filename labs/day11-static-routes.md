@@ -67,6 +67,9 @@ end
 ## Results
 
 **R1 now has an `S` (static) route**
+
+![My CML lab running all 7 nodes, with R1's routing table showing the new static route](images/day11-r1-static-route.png)
+
 ```
       192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks
 C        192.168.1.0/24 is directly connected, Ethernet0/2
