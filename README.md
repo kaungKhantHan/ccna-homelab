@@ -57,7 +57,8 @@ Setup guides: [Proxmox install](setup/proxmox-install.md) · [CML install](setup
 | Day | Lab | Topics |
 |---|---|---|
 | 09 | [Ping & ARP](labs/day09-ping-arp.md) | IPv4 addressing, interface config, ICMP, ARP |
-| 10 | [Connected & Local Routes](labs/day10-connected-local-routes.md) 🚧 | Routing table, C/L routes, default gateway, CML desktop nodes |
+| 10 | [Connected & Local Routes](labs/day10-connected-local-routes.md) | Routing table, C/L routes, default gateway, CML desktop nodes |
+| 11 | [Static Routes](labs/day11-static-routes.md) 🚧 | Static routes, next hop, return path, path planning |
 
 ## 🔧 Problems I Hit (and How I Fixed Them)
 
