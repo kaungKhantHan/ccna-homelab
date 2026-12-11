@@ -13,13 +13,7 @@ Before typing anything, I worked out each router's next hop on paper. I drew two
 - 🟢 **Green (direct):** PC1 → R1 → R2 → PC2
 - 🟡 **Yellow (via R3):** PC1 → R1 → R3 → R2 → PC2
 
-**First try: two mistakes in the yellow table**
-
-![My first hop table: green correct, yellow has two wrong next hops](images/day11-hop-table-first-try.jpg)
-
-**Corrected version**
-
-![Corrected hop tables with green and yellow paths](images/day11-hop-table-corrected.jpg)
+![Hop tables for the green and yellow paths](images/day11-hop-table-corrected.jpg)
 
 ### 🟢 Green path (direct R1 ↔ R2): the one I configured
 
@@ -97,7 +91,6 @@ _TODO: R2's `show ip route` with `S 192.168.1.0/24 via 192.168.12.1`, and the PC
 | First route I wrote used `192.168.4.0` | That's PC4's network in Jeremy's topology, not mine | Use my own PC2 network, `192.168.2.0` |
 | Yellow table: R3 → 2.0 via **192.168.2.2** | That's R2's PC2-side address. R3 isn't connected to 192.168.2.0, so it can't reach that IP directly | Use R2's address on the link R3 shares with it: **192.168.23.2** |
 | Yellow table: R2 → 1.0 via **192.168.2.1** | That IP doesn't exist, and it's on the wrong side of R2 anyway | Use R3's address on the shared link: **192.168.23.3** |
-| My arrows jumped over a router ("hop 1 skip") | I drew each arrow skipping the next router | The packet stops at **every** router. Draw one arrow per hop: R1 → R2, not PC1 → R2 |
 
 ## What I Learned
 
