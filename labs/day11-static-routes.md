@@ -159,6 +159,56 @@ S   192.168.3.0/24 [1/0] via 192.168.12.2
 | 4 | R3 ping to PC2 gets 0/5, even though R3 has an ARP entry for `192.168.3.10` | PC2 was wiped and restarted, so its MAC changed. R3 kept the old MAC in its ARP cache | `clear arp-cache` on R3, ping again, and check `show arp` shows the new MAC |
 | 5 | Suspected PC2 used the wrong interface name | I assumed `eth0` because PC1 used it | Checked `ip addr` first. `eth2` was correct. Check the real interface name before editing config |
 
+### Step by Step (Screenshots)
+
+**Step 1 – Check PC1's config.** PC1 uses `eth0`, with its gateway set to `192.168.1.1`.
+
+![PC1 config](images/day11-lab2-01-pc1-config.png)
+
+**Step 2 – Check PC2's config.** The script sets `192.168.3.10/24` on `eth2`, with its gateway at `192.168.3.3`.
+
+![PC2 config](images/day11-lab2-02-pc2-config.png)
+
+**Step 3 – R2 is missing the return route (Error 1).** PC1 can reach R2 (`192.168.12.2`) after the return route is added. `192.168.13.3` still times out, which is expected.
+
+![PC1 pings R2 successfully after the fix](images/day11-lab2-03-r2-route-fixed-pc1-ping.png)
+
+**Step 4 – PC1 can't reach PC2.** `ping 192.168.3.10` shows 100% loss.
+
+![PC1 ping to PC2 fails](images/day11-lab2-04-pc1-ping-pc2-fails.png)
+
+**Step 5 – Traceroute shows where it stops.** Hops 1–3 answer. Hop 4 (PC2) shows `*`.
+
+![Traceroute stops at hop 4](images/day11-lab2-05-traceroute-stops-hop4.png)
+
+**Step 6 – PC2's `eth2` is DOWN (Error 2).** The IP is set, but the state is `DOWN`.
+
+![PC2 eth2 is DOWN](images/day11-lab2-06-pc2-eth2-down.png)
+
+**Step 7 – Fix the order in PC2's config.** Bring the link up before the address and route.
+
+![PC2 config with the link-up line](images/day11-lab2-07-pc2-config-link-up.png)
+
+**Step 8 – PC2 has no default route (Error 3).** `ip route` shows only the connected `192.168.3.0/24`. Add `default via 192.168.3.3`.
+
+![PC2 route table with no default route](images/day11-lab2-08-pc2-no-default-route.png)
+
+**Step 9 – R3 can't reach PC2 (Error 4).** `ping 192.168.3.10 source 192.168.3.3` fails.
+
+![R3 ping to PC2 fails](images/day11-lab2-09-r3-ping-pc2-fails.png)
+
+**Step 10 – R3 has the old MAC for PC2.** The ARP entry for `192.168.3.10` is `5254.0012.5a06`, which is PC2's MAC before the restart.
+
+![R3 ARP table with a stale entry](images/day11-lab2-10-r3-stale-arp.png)
+
+**Step 11 – PC2's MAC changed after restart.** The new MAC is `52:54:00:2d:82:62`.
+
+![PC2 interface with the new MAC](images/day11-lab2-11-pc2-new-mac.png)
+
+**Step 12 – Clear the ARP cache and test again.** After `clear arp-cache`, R3 pings PC2 with 5/5 success, and the ARP entry shows the new MAC.
+
+![R3 ping succeeds after clear arp-cache](images/day11-lab2-12-r3-ping-works-after-clear-arp.png)
+
 ### Debugging Method
 
 1. **Traceroute from the source** to find the last hop that answered.
